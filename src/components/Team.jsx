@@ -1,40 +1,45 @@
-import {
-  Box,
-  Heading,
-  Text,
-  SimpleGrid,
-  VStack,
-  Avatar,
-  Badge,
-} from "@chakra-ui/react";
+import { Box, Heading, Text, SimpleGrid, VStack } from "@chakra-ui/react";
+
+import maiyo from "../assets/team/maiyo-febi.jpeg";
+import drMarion from "../assets/team/dr-marion-borcherds.jpeg";
+import nomonde from "../assets/team/nomonde-mokoena.jpeg";
 
 const team = [
   {
+    id: "nobuntu-sibisi",
     name: "Nobuntu Sibisi",
-    role: "Host: Leadership and Personal Development Coach",
+    role: "Host",
+    specialty: "Leadership & Personal Development Coach",
+    photo: null,
     initials: "NS",
   },
   {
+    id: "maiyo-febi",
     name: "Maiyo Febi",
-    role: "Executive Coach and Master Facilitator",
-    initials: "MF",
+    role: "Coach",
+    specialty: "Executive Coach & Master Facilitator",
+    photo: maiyo,
   },
   {
+    id: "dr-marion-borcherds",
     name: "Dr Marion Borcherds",
-    role: "Mental Health and Wellness Expert",
-    initials: "MB",
+    role: "Expert",
+    specialty: "Mental Health & Wellness",
+    photo: drMarion,
   },
   {
+    id: "nomonde-mokoena",
     name: "Nomonde Mokoena",
-    role: "Fitness & Wellness Instructor",
-    initials: "NM",
+    role: "Instructor",
+    specialty: "Fitness & Wellness",
+    photo: nomonde,
   },
 ];
 
 export default function Team() {
   return (
     <Box id="team" py={{ base: 16, md: 24 }} px={{ base: 4, md: 8 }} bg="navy.800">
-      <VStack spacing={4} mb={12} textAlign="center">
+      <VStack spacing={4} mb={14} textAlign="center">
         <Text
           color="gold.400"
           fontWeight="bold"
@@ -52,50 +57,108 @@ export default function Team() {
         </Text>
       </VStack>
 
-      <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} spacing={8} maxW="1100px" mx="auto">
+      <SimpleGrid
+        columns={{ base: 1, sm: 2, lg: 4 }}
+        spacing={{ base: 6, md: 8 }}
+        maxW="1400px"
+        mx="auto"
+      >
         {team.map((member) => (
-          <TeamCard key={member.name} {...member} />
+          <TeamCard key={member.id} {...member} />
         ))}
       </SimpleGrid>
     </Box>
   );
 }
 
-function TeamCard({ name, role, initials, photo }) {
+function TeamCard({ name, role, specialty, photo, initials }) {
   return (
-    <VStack
-      bg="navy.700"
+    <Box
+      borderRadius="2xl"
+      overflow="hidden"
       border="1px solid"
       borderColor="gold.700"
-      borderRadius="2xl"
-      p={6}
-      spacing={4}
-      textAlign="center"
+      bg="navy.700"
       transition="all 0.3s"
       _hover={{
-        transform: "translateY(-4px)",
+        transform: "translateY(-6px)",
         borderColor: "gold.400",
-        boxShadow: "0 8px 30px rgba(201,168,76,0.15)",
+        boxShadow: "0 12px 40px rgba(201,168,76,0.2)",
       }}
     >
-      <Avatar
-        name={name}
-        src={photo}
-        size="xl"
-        bg="gold.500"
-        color="navy.900"
-        fontWeight="bold"
-        border="3px solid"
-        borderColor="gold.400"
-      />
-      <VStack spacing={1}>
-        <Heading fontSize="md" color="gold.300" fontFamily="heading">
+      {/* Photo area */}
+      <Box position="relative" w="full" h={{ base: "320px", md: "360px", lg: "380px" }}>
+        {photo ? (
+          <Box
+            as="img"
+            src={photo}
+            alt={name}
+            w="full"
+            h="full"
+            objectFit="cover"
+            objectPosition="center top"
+            display="block"
+          />
+        ) : (
+          /* Placeholder with initials when no photo is available */
+          <Box
+            w="full"
+            h="full"
+            bgGradient="linear(to-br, navy.600, navy.800)"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+          >
+            <Text
+              fontSize="6xl"
+              fontWeight="bold"
+              color="gold.400"
+              fontFamily="heading"
+              opacity={0.6}
+            >
+              {initials}
+            </Text>
+          </Box>
+        )}
+
+        {/* Role badge overlay */}
+        <Box
+          position="absolute"
+          top={3}
+          left={3}
+          bg="gold.500"
+          color="navy.900"
+          px={3}
+          py={1}
+          borderRadius="full"
+          fontSize="xs"
+          fontWeight="bold"
+          letterSpacing="wide"
+          textTransform="uppercase"
+        >
+          {role}
+        </Box>
+
+        {/* Gradient fade at bottom of image into card body */}
+        <Box
+          position="absolute"
+          bottom={0}
+          left={0}
+          right={0}
+          h="50%"
+          bgGradient="linear(to-t, navy.700, transparent)"
+        />
+      </Box>
+
+      {/* Text area */}
+      <Box px={5} py={4} bg="navy.700">
+        <Heading fontSize={{ base: "md", md: "lg" }} color="gold.300" fontFamily="heading" mb={1}>
           {name}
         </Heading>
-        <Text color="whiteAlpha.700" fontSize="xs" lineHeight="tall">
-          {role}
+        <Text color="whiteAlpha.700" fontSize="sm" lineHeight="tall">
+          {specialty}
         </Text>
-      </VStack>
-    </VStack>
+      </Box>
+    </Box>
   );
 }
