@@ -41,7 +41,8 @@ export default function Team() {
     <Box id="team" py={{ base: 16, md: 24 }} px={{ base: 4, md: 8 }} bg="navy.800">
       <VStack spacing={4} mb={14} textAlign="center">
         <Text
-          color="gold.400"
+          bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+          bgClip="text"
           fontWeight="bold"
           letterSpacing="widest"
           textTransform="uppercase"
@@ -152,7 +153,13 @@ function TeamCard({ name, role, specialty, photo, initials }) {
 
       {/* Text area */}
       <Box px={5} py={4} bg="navy.700">
-        <Heading fontSize={{ base: "md", md: "lg" }} color="gold.300" fontFamily="heading" mb={1}>
+        <Heading
+          fontSize={{ base: "md", md: "lg" }}
+          bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+          bgClip="text"
+          fontFamily="heading"
+          mb={1}
+        >
           {name}
         </Heading>
         <Text color="whiteAlpha.700" fontSize="sm" lineHeight="tall">

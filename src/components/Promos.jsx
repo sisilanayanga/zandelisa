@@ -55,6 +55,7 @@ export default function Promos() {
   useEffect(() => {
     const fetchPromos = async () => {
       try {
+        if (!db) throw new Error("Firebase not configured");
         const q = query(collection(db, "promos"), orderBy("order", "asc"));
         const snapshot = await getDocs(q);
         if (snapshot.empty) {
@@ -78,7 +79,8 @@ export default function Promos() {
     <Box id="promos" py={{ base: 16, md: 24 }} px={{ base: 4, md: 8 }} bg="navy.900">
       <VStack spacing={4} mb={12} textAlign="center">
         <Text
-          color="gold.400"
+          bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+          bgClip="text"
           fontWeight="bold"
           letterSpacing="widest"
           textTransform="uppercase"
@@ -154,7 +156,7 @@ function PromoCard({ promo }) {
         {/* Pricing */}
         <SimpleGrid columns={2} spacing={4} mb={5}>
           <Box bg="navy.800" border="1px solid" borderColor="gold.600" borderRadius="xl" p={4} textAlign="center">
-            <Text color="gold.400" fontWeight="bold" fontSize="xs" textTransform="uppercase" letterSpacing="wide" mb={1}>
+            <Text bgGradient="linear(to-b, gold.200, gold.500, gold.600)" bgClip="text" fontWeight="bold" fontSize="xs" textTransform="uppercase" letterSpacing="wide" mb={1}>
               Early Bird
             </Text>
             <Text color="white" fontSize="2xl" fontWeight="bold">{promo.earlyBirdPrice}</Text>
@@ -162,7 +164,7 @@ function PromoCard({ promo }) {
             <Text color="whiteAlpha.500" fontSize="xs">+R500 private room</Text>
           </Box>
           <Box bg="navy.800" border="1px solid" borderColor="gold.600" borderRadius="xl" p={4} textAlign="center">
-            <Text color="gold.400" fontWeight="bold" fontSize="xs" textTransform="uppercase" letterSpacing="wide" mb={1}>
+            <Text bgGradient="linear(to-b, gold.200, gold.500, gold.600)" bgClip="text" fontWeight="bold" fontSize="xs" textTransform="uppercase" letterSpacing="wide" mb={1}>
               Standard
             </Text>
             <Text color="white" fontSize="2xl" fontWeight="bold">{promo.standardPrice}</Text>
@@ -178,7 +180,7 @@ function PromoCard({ promo }) {
         <Divider borderColor="gold.700" mb={5} />
 
         {/* Includes */}
-        <Text color="gold.300" fontWeight="bold" mb={3} textTransform="uppercase" fontSize="sm">
+        <Text bgGradient="linear(to-b, gold.200, gold.500, gold.600)" bgClip="text" fontWeight="bold" mb={3} textTransform="uppercase" fontSize="sm">
           Your Experience Includes:
         </Text>
         <List spacing={2} mb={4}>

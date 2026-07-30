@@ -52,7 +52,7 @@ const services = [
 
 export default function Services() {
   return (
-    <Box id="services" py={{ base: 16, md: 24 }} px={{ base: 4, md: 8 }} bg="navy.800">
+    <Box id="services" py={{ base: 16, md: 24 }} px={{ base: 4, md: 8 }} bg="navy.600">
       <VStack spacing={4} mb={12} textAlign="center">
         <Text
           color="gold.400"

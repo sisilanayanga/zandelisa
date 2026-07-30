@@ -14,13 +14,13 @@ export default function Hero() {
     <Box
       id="hero"
       minH="100vh"
-      bgGradient="linear(to-br, navy.900, navy.700, navy.900)"
+      bgGradient="linear(to-br, navy.800, navy.600, navy.800)"
       display="flex"
       alignItems="center"
       justifyContent="center"
       textAlign="center"
       px={4}
-      pt={20}
+      pt={{ base: 28, md: 36 }}
       position="relative"
       overflow="hidden"
     >
@@ -71,7 +71,11 @@ export default function Hero() {
           lineHeight="shorter"
         >
           Transform Your Life &amp;{" "}
-          <Text as="span" color="gold.400">
+          <Text
+            as="span"
+            bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+            bgClip="text"
+          >
             Lead with Purpose
           </Text>
         </Heading>
@@ -96,17 +100,32 @@ export default function Hero() {
 
         <HStack spacing={8} pt={6} color="whiteAlpha.600" fontSize="sm">
           <VStack spacing={0}>
-            <Text fontWeight="bold" fontSize="2xl" color="gold.400">10+</Text>
+            <Text
+              fontWeight="bold"
+              fontSize="2xl"
+              bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+              bgClip="text"
+            >10+</Text>
             <Text>Years Experience</Text>
           </VStack>
           <Box w="1px" h="40px" bg="whiteAlpha.300" />
           <VStack spacing={0}>
-            <Text fontWeight="bold" fontSize="2xl" color="gold.400">500+</Text>
+            <Text
+              fontWeight="bold"
+              fontSize="2xl"
+              bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+              bgClip="text"
+            >500+</Text>
             <Text>Lives Transformed</Text>
           </VStack>
           <Box w="1px" h="40px" bg="whiteAlpha.300" />
           <VStack spacing={0}>
-            <Text fontWeight="bold" fontSize="2xl" color="gold.400">4</Text>
+            <Text
+              fontWeight="bold"
+              fontSize="2xl"
+              bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+              bgClip="text"
+            >4</Text>
             <Text>Expert Coaches</Text>
           </VStack>
         </HStack>

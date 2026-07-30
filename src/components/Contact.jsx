@@ -46,7 +46,8 @@ export default function Contact() {
     <Box id="contact" py={{ base: 16, md: 24 }} px={{ base: 4, md: 8 }} bg="navy.900">
       <VStack spacing={4} mb={12} textAlign="center">
         <Text
-          color="gold.400"
+          bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+          bgClip="text"
           fontWeight="bold"
           letterSpacing="widest"
           textTransform="uppercase"
@@ -101,7 +102,7 @@ export default function Contact() {
           </VStack>
 
           <Box>
-            <Text color="gold.300" fontWeight="bold" mb={4} textTransform="uppercase" fontSize="sm">
+            <Text bgGradient="linear(to-b, gold.200, gold.500, gold.600)" bgClip="text" fontWeight="bold" mb={4} textTransform="uppercase" fontSize="sm">
               Follow Us
             </Text>
             <HStack spacing={4}>
@@ -141,7 +142,7 @@ export default function Contact() {
         >
           <VStack spacing={4}>
             <FormControl isRequired>
-              <FormLabel color="gold.300" fontSize="sm">Your Name</FormLabel>
+              <FormLabel bgGradient="linear(to-b, gold.200, gold.500, gold.600)" bgClip="text" fontSize="sm">Your Name</FormLabel>
               <Input
                 name="name"
                 placeholder="Enter your name"
@@ -154,7 +155,7 @@ export default function Contact() {
               />
             </FormControl>
             <FormControl>
-              <FormLabel color="gold.300" fontSize="sm">Subject</FormLabel>
+              <FormLabel bgGradient="linear(to-b, gold.200, gold.500, gold.600)" bgClip="text" fontSize="sm">Subject</FormLabel>
               <Input
                 name="subject"
                 placeholder="What can we help you with?"
@@ -167,7 +168,7 @@ export default function Contact() {
               />
             </FormControl>
             <FormControl isRequired>
-              <FormLabel color="gold.300" fontSize="sm">Message</FormLabel>
+              <FormLabel bgGradient="linear(to-b, gold.200, gold.500, gold.600)" bgClip="text" fontSize="sm">Message</FormLabel>
               <Textarea
                 name="message"
                 placeholder="Tell us about your goals..."

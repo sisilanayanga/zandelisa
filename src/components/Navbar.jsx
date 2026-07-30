@@ -16,6 +16,7 @@ import {
   Image,
   Text,
 } from "@chakra-ui/react";
+import zandelisaLogo from "/zandelisa-logo.svg";
 import { HamburgerIcon } from "@chakra-ui/icons";
 import { Link as ScrollLink } from "react-scroll";
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
@@ -72,23 +73,18 @@ export default function Navbar() {
       borderBottom="1px solid"
       borderColor="gold.600"
       px={{ base: 4, md: 8 }}
-      py={3}
+      py={{ base: 1, md: 2 }}
     >
       <Flex align="center" justify="space-between" maxW="1200px" mx="auto">
         {/* Logo */}
         <Box>
-          <Text
-            fontFamily="heading"
-            fontSize={{ base: "xl", md: "2xl" }}
-            fontWeight="bold"
-            color="gold.400"
-            letterSpacing="wider"
-          >
-            Zandelisa
-          </Text>
-          <Text fontSize="9px" color="gold.600" letterSpacing="widest" textTransform="uppercase">
-            Consulting · Coaching · Training
-          </Text>
+          <Image
+            src={zandelisaLogo}
+            alt="Zandelisa — Consulting | Coaching | Training"
+            h="auto"
+            w={{ base: "180px", md: "240px" }}
+            objectFit="contain"
+          />
         </Box>
 
         {/* Desktop nav */}
@@ -123,7 +119,9 @@ export default function Navbar() {
         <DrawerOverlay />
         <DrawerContent bg="navy.800">
           <DrawerCloseButton color="gold.400" />
-          <DrawerHeader color="gold.400" fontFamily="heading">Menu</DrawerHeader>
+          <DrawerHeader>
+            <Image src={zandelisaLogo} alt="Zandelisa" h="auto" w="200px" objectFit="contain" />
+          </DrawerHeader>
           <DrawerBody>
             <VStack align="start" spacing={6} mt={4}>
               {NAV_LINKS.map((l) => (

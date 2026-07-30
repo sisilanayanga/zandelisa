@@ -16,10 +16,16 @@ export default function Footer() {
       <VStack spacing={6} maxW="1200px" mx="auto">
         {/* Brand */}
         <VStack spacing={1} textAlign="center">
-          <Text fontFamily="heading" fontSize="2xl" color="gold.400" letterSpacing="wider">
+          <Text
+            fontFamily="heading"
+            fontSize="2xl"
+            bgGradient="linear(to-b, gold.200, gold.500, gold.600)"
+            bgClip="text"
+            letterSpacing="wider"
+          >
             Zandelisa
           </Text>
-          <Text fontSize="xs" color="gold.600" letterSpacing="widest" textTransform="uppercase">
+          <Text fontSize="xs" bgGradient="linear(to-b, gold.400, gold.600)" bgClip="text" letterSpacing="widest" textTransform="uppercase">
             Consulting · Coaching · Training
           </Text>
         </VStack>
