@@ -52,7 +52,7 @@ export default function Footer() {
           {[
             { icon: <FaFacebook />, href: "https://facebook.com/zandelisa" },
             { icon: <FaInstagram />, href: "https://instagram.com/zandelisa" },
-            { icon: <FaLinkedin />, href: "https://linkedin.com/company/zandelisa" },
+            { icon: <FaLinkedin />, href: "https://www.linkedin.com/in/nobuntu-sibisi-cert-director-harvard-business-school-b067b120?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
           ].map(({ icon, href }) => (
             <Link
               key={href}

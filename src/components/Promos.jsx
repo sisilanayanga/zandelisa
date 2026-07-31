@@ -201,6 +201,7 @@ function PromoCard({ promo }) {
           size="lg"
           as="a"
           href="mailto:info@zandelisa.co.za?subject=Retreat Booking Enquiry"
+          onClick={() => window.fbq && window.fbq('track', 'Lead', { content_name: promo.title })}
         >
           Reserve My Spot
         </Button>

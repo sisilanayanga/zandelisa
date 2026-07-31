@@ -33,6 +33,8 @@ export default function Contact() {
     const subject = form.subject.value || "Website Enquiry";
     const message = form.message.value;
     const mailto = `mailto:info@zandelisa.co.za?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\n\n${message}`)}`;
+    // Track contact form submission as a Meta Pixel "Contact" event
+    if (window.fbq) window.fbq('track', 'Contact');
     window.location.href = mailto;
     toast({
       title: "Opening your email client...",
@@ -97,6 +99,24 @@ export default function Contact() {
                 <Link href="https://www.zandelisa.co.za" isExternal color="gold.300" fontWeight="semibold">
                   www.zandelisa.co.za
                 </Link>
+              </VStack>
+            </HStack>
+
+            <HStack spacing={3} align="start">
+              <Box color="gold.400" mt="2px">📍</Box>
+              <VStack align="start" spacing={0}>
+                <Text color="whiteAlpha.600" fontSize="xs" textTransform="uppercase" letterSpacing="wide">Address</Text>
+                <Link
+                  href="https://maps.google.com/?q=33+Gerty+Street+Sophiatown+Johannesburg+2092"
+                  isExternal
+                  color="gold.300"
+                  fontWeight="semibold"
+                  _hover={{ color: "gold.200" }}
+                >
+                  33 Gerty Street
+                </Link>
+                <Text color="gold.300" fontWeight="semibold">Sophiatown, Johannesburg</Text>
+                <Text color="whiteAlpha.500" fontSize="xs">2092</Text>
               </VStack>
             </HStack>
           </VStack>
